@@ -1,6 +1,6 @@
 export interface Exercise {
   id: number;
-  user_id?: number | null; // null se for do sistema, number se for customizado pelo usuário
+  user_id?: number | null; // null se for do sistema, number/UUID se for customizado
   exercise_name: string;
   description?: string | null;
   primary_muscle: string;
@@ -14,21 +14,26 @@ export interface Exercise {
   };
 }
 
-export type MuscleGroupFilter =
-  | 'Todos'
-  | 'Peito'
-  | 'Costas'
-  | 'Pernas'
-  | 'Ombros'
-  | 'Braços'
-  | 'Abdômen';
+export interface MuscleGroupItem {
+  group_name: string;
+  user_id?: number | null;
+}
 
-export type EquipmentFilter =
-  | 'Todos'
-  | 'Halteres'
-  | 'Barra'
-  | 'Polia'
-  | 'Máquina'
-  | 'Peso Corporal';
+export interface MuscleItem {
+  id: number;
+  group_name: string;
+  muscle_name: string;
+  user_id?: number | null;
+}
 
+export interface EquipmentItem {
+  id: number;
+  group_name: string;
+  equipment_name: string;
+  user_id?: number | null;
+}
+
+export type MuscleGroupFilter = 'Todos' | string;
+export type EquipmentFilter = 'Todos' | string;
 export type SourceFilter = 'Todos' | 'Sistema' | 'Customizados';
+export type ViewMode = 'grid' | 'grouped';
